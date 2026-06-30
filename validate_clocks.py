@@ -59,6 +59,13 @@ def json_default(value: Any) -> Any:
     return value
 
 
+def relative_project_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(PROJECT_ROOT).as_posix()
+    except ValueError:
+        return path.name
+
+
 def load_inputs() -> tuple[pd.DataFrame, dict[str, Any]]:
     if not PREDICTIONS_PATH.exists():
         raise ValidationStop(f"Missing predictions file: {PREDICTIONS_PATH}")
@@ -374,7 +381,7 @@ def formula_definition_gate(
     }
 
     return {
-        "biolearn_model_py": str(model_py),
+        "biolearn_model_source": "installed biolearn/model.py",
         "checks": {
             "horvath": horvath_checks,
             "hannum": hannum_checks,
@@ -428,7 +435,7 @@ def independent_crosscheck_status(model_py: Path) -> dict[str, Any]:
             ),
             "torch_installed": bool(torch_spec is not None),
             "biolearn_model_source_imports_torch": True,
-            "biolearn_model_py": str(model_py),
+            "biolearn_model_source": "installed biolearn/model.py",
         }
     return {
         "status": "not_attempted",
@@ -438,7 +445,7 @@ def independent_crosscheck_status(model_py: Path) -> dict[str, Any]:
         ),
         "torch_installed": bool(torch_spec is not None),
         "biolearn_model_source_imports_torch": False,
-        "biolearn_model_py": str(model_py),
+        "biolearn_model_source": "installed biolearn/model.py",
     }
 
 
@@ -486,8 +493,8 @@ def main() -> int:
             "overall_verdict": verdict,
             "biolearn_version": biolearn_version,
             "inputs": {
-                "predictions_csv": str(PREDICTIONS_PATH),
-                "discordance_summary_json": str(SUMMARY_PATH),
+                "predictions_csv": relative_project_path(PREDICTIONS_PATH),
+                "discordance_summary_json": relative_project_path(SUMMARY_PATH),
             },
             "regression_test": regression,
             "per_clock_sanity_vs_chrono": sanity,

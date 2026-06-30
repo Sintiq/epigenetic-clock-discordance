@@ -1,0 +1,177 @@
+{
+  "validation_type": "implementation_validation_gate_before_publication",
+  "overall_verdict": "VALIDATED_RANKING_ONLY",
+  "biolearn_version": "0.9.1",
+  "inputs": {
+    "predictions_csv": "results/per_sample_predictions.csv",
+    "discordance_summary_json": "results/discordance_summary.json"
+  },
+  "regression_test": {
+    "reference": {
+      "pearson_r": 0.9183,
+      "abs_error_years": 3.856,
+      "abs_error_metric_label": "ambiguous_in_prior_notes_mean_vs_median"
+    },
+    "observed": {
+      "pearson_r": 0.9183434706089899,
+      "median_absolute_error_years": 3.856330181106344,
+      "mean_absolute_error_years": 4.770649963104331
+    },
+    "primary_pearson_pass": true,
+    "secondary_abs_error_pass": true,
+    "matched_abs_error_metric": "median_absolute_error_years",
+    "pass": true,
+    "reason_if_fail": null
+  },
+  "per_clock_sanity_vs_chrono": {
+    "horvath": {
+      "pearson_r": 0.9183434706089899,
+      "spearman_rho": 0.9148559560588729,
+      "pearson_band": {
+        "low": 0.88,
+        "high": 0.98
+      },
+      "pass": true
+    },
+    "hannum": {
+      "pearson_r": 0.9460743050004256,
+      "spearman_rho": 0.9397495900188719,
+      "pearson_band": {
+        "low": 0.93,
+        "high": null
+      },
+      "pass": true
+    },
+    "phenoage": {
+      "pearson_r": 0.8520562743130801,
+      "spearman_rho": 0.8472560968585225,
+      "pearson_band": {
+        "low": 0.55,
+        "high": 0.88
+      },
+      "pass": true
+    }
+  },
+  "cpg_accounting": {
+    "theoretical_required_union_size": 889,
+    "reported_n_union_cpgs": 889,
+    "absent_union_from_clock_reports_count": 0,
+    "expected_reported_union_size": 889,
+    "union_reconciles": true,
+    "per_clock": {
+      "horvath": {
+        "required_cpgs": 353,
+        "present_cpgs": 353,
+        "missing_cpg_count": 0,
+        "missing_pct": 0.0,
+        "expected_missing_pct": 0.0,
+        "sample_level_missing_beta_values": 0,
+        "required_matches_csv": true,
+        "required_present_missing_reconciles": true,
+        "missing_pct_reconciles": true
+      },
+      "hannum": {
+        "required_cpgs": 71,
+        "present_cpgs": 71,
+        "missing_cpg_count": 0,
+        "missing_pct": 0.0,
+        "expected_missing_pct": 0.0,
+        "sample_level_missing_beta_values": 0,
+        "required_matches_csv": true,
+        "required_present_missing_reconciles": true,
+        "missing_pct_reconciles": true
+      },
+      "phenoage": {
+        "required_cpgs": 513,
+        "present_cpgs": 513,
+        "missing_cpg_count": 0,
+        "missing_pct": 0.0,
+        "expected_missing_pct": 0.0,
+        "sample_level_missing_beta_values": 0,
+        "required_matches_csv": true,
+        "required_present_missing_reconciles": true,
+        "missing_pct_reconciles": true
+      }
+    },
+    "missingness_override_evaluated": true,
+    "low_confidence_methodological": false,
+    "pass": true,
+    "fail_reasons": []
+  },
+  "formula_definition_check": {
+    "biolearn_model_source": "installed biolearn/model.py",
+    "checks": {
+      "horvath": {
+        "biolearn_uses_file": true,
+        "biolearn_transform_sum_plus_0_696": true,
+        "csv_intercept_rows": 0,
+        "analysis_applies_plus_0_696": true,
+        "analysis_plus_0_696_occurrences": 1
+      },
+      "hannum": {
+        "biolearn_uses_file": true,
+        "biolearn_has_explicit_transform": false,
+        "csv_intercept_rows": 0,
+        "analysis_default_intercept_zero_present": true
+      },
+      "phenoage": {
+        "biolearn_uses_file": true,
+        "biolearn_has_explicit_transform": false,
+        "csv_intercept_rows": 1,
+        "analysis_excludes_intercept_from_markers": true,
+        "analysis_reads_intercept_once": true
+      }
+    },
+    "intercept_provenance": {
+      "horvath": {
+        "source": "model_definition_constant_plus_0_696",
+        "csv_intercept_rows": 0,
+        "applied_count_assessment": "once_if_direct_code_path_unchanged"
+      },
+      "hannum": {
+        "source": "none_zero_intercept",
+        "csv_intercept_rows": 0,
+        "applied_count_assessment": "zero_explicit_intercept"
+      },
+      "phenoage": {
+        "source": "csv_intercept_row",
+        "csv_intercept_rows": 1,
+        "applied_count_assessment": "once_if_direct_code_path_unchanged"
+      }
+    },
+    "pass": true,
+    "fail_reasons": []
+  },
+  "offset_vs_scatter": {
+    "horvath_vs_hannum": {
+      "mean_signed_difference_left_minus_right_years": -7.080586746806079,
+      "mean_absolute_difference_years": 7.261463502329353,
+      "abs_mean_signed_over_mad": 0.9750908676377354,
+      "flag": null
+    },
+    "horvath_vs_phenoage": {
+      "mean_signed_difference_left_minus_right_years": 5.556776252275128,
+      "mean_absolute_difference_years": 6.698709995670801,
+      "abs_mean_signed_over_mad": 0.8295293057717569,
+      "flag": "mostly_offset_absolute_spread_likely_calibration_driven"
+    },
+    "hannum_vs_phenoage": {
+      "mean_signed_difference_left_minus_right_years": 12.637362999081205,
+      "mean_absolute_difference_years": 12.77924208268267,
+      "abs_mean_signed_over_mad": 0.9888976918440471,
+      "flag": null
+    }
+  },
+  "independent_crosscheck": {
+    "status": "skipped",
+    "reason": "PhenoAge/Hannum absolute calibration UNVALIDATED by independent Biolearn model because installed biolearn.model imports torch at module import time.",
+    "torch_installed": false,
+    "biolearn_model_source_imports_torch": true,
+    "biolearn_model_source": "installed biolearn/model.py"
+  },
+  "interpretation": {
+    "VALIDATED_RANKING_ONLY": "Rank-discordance claims are safer than absolute-spread claims; absolute spread needs caveat if cross-check is skipped or offset-driven.",
+    "VALIDATED": "All gates and independent cross-check passed; absolute and rank discordance claims are both better supported.",
+    "FAIL": "Do not publish; inspect failed gates first."
+  }
+}

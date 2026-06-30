@@ -28,9 +28,6 @@ from scipy import stats
 
 RANDOM_SEED = 42
 ACCESSION = "GSE40279"
-DEFAULT_DATA_ROOT = Path(
-    r"C:\Users\tipan\Desktop\epigenetic-clock-replication\data\raw"
-)
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
 
 
@@ -81,7 +78,12 @@ def _json_float(value: Any) -> Any:
 
 def resolve_data_root() -> Path:
     env_value = os.environ.get("GSE40279_DATA_ROOT")
-    root = Path(env_value) if env_value else DEFAULT_DATA_ROOT
+    if not env_value:
+        raise StopGate(
+            "G1 failed: GSE40279_DATA_ROOT is not set. "
+            "Set it to the local raw GSE40279 data directory."
+        )
+    root = Path(env_value)
     if not root.exists():
         raise StopGate(
             f"G1 failed: GSE40279_DATA_ROOT does not exist: {root}. "
@@ -133,7 +135,7 @@ def optional_gallery_crosscheck_status(biolearn_data_dir: Path) -> dict[str, Any
                 "biolearn.model_gallery imports biolearn.model; project rule is no torch"
             ),
             "torch_installed": bool(torch_spec is not None),
-            "biolearn_model_py": str(model_py),
+            "biolearn_model_source": "installed biolearn/model.py",
             "biolearn_model_source_imports_torch": True,
         }
 
@@ -144,9 +146,16 @@ def optional_gallery_crosscheck_status(biolearn_data_dir: Path) -> dict[str, Any
             "direct coefficient implementation is the primary registered method"
         ),
         "torch_installed": bool(torch_spec is not None),
-        "biolearn_model_py": str(model_py),
+        "biolearn_model_source": "installed biolearn/model.py",
         "biolearn_model_source_imports_torch": model_source_imports_torch,
     }
+
+
+def relative_output_path(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(Path(__file__).resolve().parent).as_posix()
+    except ValueError:
+        return path.name
 
 
 def verify_offline_coefficients(data_dir: Path) -> None:
@@ -551,9 +560,9 @@ def main() -> int:
         summary = {
             "analysis_type": "exploratory_clock_discordance_not_replication",
             "accession": ACCESSION,
-            "data_root": str(data_root),
+            "data_root": "configured by GSE40279_DATA_ROOT; raw data not redistributed",
             "biolearn_version": biolearn_version,
-            "biolearn_data_dir": str(biolearn_data_dir),
+            "biolearn_data_dir": "installed biolearn package data directory; coefficients not redistributed",
             "clock_definitions_inspected_from": "installed biolearn.model model_definitions",
             "clock_specs": [spec.__dict__ for spec in CLOCKS],
             "n_samples": int(len(imputed_predictions)),
@@ -578,9 +587,9 @@ def main() -> int:
                 ),
             ],
             "outputs": {
-                "per_sample_predictions_csv": str(predictions_path),
-                "discordance_summary_json": str(summary_path),
-                "discordance_png": str(figure_path),
+                "per_sample_predictions_csv": relative_output_path(predictions_path),
+                "discordance_summary_json": relative_output_path(summary_path),
+                "discordance_png": relative_output_path(figure_path),
             },
             "runtime_seconds": float(time.perf_counter() - start),
         }

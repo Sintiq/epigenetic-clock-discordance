@@ -1,0 +1,152 @@
+{
+  "analysis_type": "exploratory_clock_discordance_not_replication",
+  "accession": "GSE40279",
+  "data_root": "configured by GSE40279_DATA_ROOT; raw data not redistributed",
+  "biolearn_version": "0.9.1",
+  "biolearn_data_dir": "installed biolearn package data directory; coefficients not redistributed",
+  "clock_definitions_inspected_from": "installed biolearn.model model_definitions",
+  "clock_specs": [
+    {
+      "output_name": "horvath",
+      "biolearn_key": "Horvathv1",
+      "coefficient_file": "Horvath1.csv",
+      "transform": "horvathv1_anti_trafo_sum_plus_0_696",
+      "caveat": "Horvath training-set independence from GSE40279 is unverified here."
+    },
+    {
+      "output_name": "hannum",
+      "biolearn_key": "Hannum",
+      "coefficient_file": "Hannum.csv",
+      "transform": "linear_sum",
+      "caveat": "Hannum was trained on GSE40279; chronological comparison is circular."
+    },
+    {
+      "output_name": "phenoage",
+      "biolearn_key": "PhenoAge",
+      "coefficient_file": "PhenoAge.csv",
+      "transform": "linear_sum_with_intercept_row",
+      "caveat": null
+    }
+  ],
+  "n_samples": 656,
+  "n_union_cpgs": 889,
+  "per_clock_cpg_accounting": {
+    "horvath": {
+      "biolearn_key": "Horvathv1",
+      "coefficient_file": "Horvath1.csv",
+      "required_cpgs": 353,
+      "present_cpgs": 353,
+      "missing_cpgs": [],
+      "missing_pct": 0.0,
+      "sample_level_missing_beta_values": 0,
+      "imputation_method": "per-CpG dataset mean for sample-level missing beta values; dataset-wide absent CpGs are not imputed",
+      "transform": "horvathv1_anti_trafo_sum_plus_0_696",
+      "caveat": "Horvath training-set independence from GSE40279 is unverified here."
+    },
+    "hannum": {
+      "biolearn_key": "Hannum",
+      "coefficient_file": "Hannum.csv",
+      "required_cpgs": 71,
+      "present_cpgs": 71,
+      "missing_cpgs": [],
+      "missing_pct": 0.0,
+      "sample_level_missing_beta_values": 0,
+      "imputation_method": "per-CpG dataset mean for sample-level missing beta values; dataset-wide absent CpGs are not imputed",
+      "transform": "linear_sum",
+      "caveat": "Hannum was trained on GSE40279; chronological comparison is circular."
+    },
+    "phenoage": {
+      "biolearn_key": "PhenoAge",
+      "coefficient_file": "PhenoAge.csv",
+      "required_cpgs": 513,
+      "present_cpgs": 513,
+      "missing_cpgs": [],
+      "missing_pct": 0.0,
+      "sample_level_missing_beta_values": 0,
+      "imputation_method": "per-CpG dataset mean for sample-level missing beta values; dataset-wide absent CpGs are not imputed",
+      "transform": "linear_sum_with_intercept_row",
+      "caveat": null
+    }
+  },
+  "optional_biolearn_gallery_crosscheck": {
+    "status": "skipped",
+    "reason": "installed biolearn.model imports torch at module import time; biolearn.model_gallery imports biolearn.model; project rule is no torch",
+    "torch_installed": false,
+    "biolearn_model_source": "installed biolearn/model.py",
+    "biolearn_model_source_imports_torch": true
+  },
+  "metrics_with_sample_level_imputation": {
+    "n_samples": 656,
+    "spread_median_years": 13.24200182772692,
+    "spread_p90_years": 19.96437950975435,
+    "pairwise": {
+      "horvath_vs_hannum": {
+        "mean_absolute_difference_years": 7.261463502329353,
+        "spearman_r": 0.945578189652021
+      },
+      "horvath_vs_phenoage": {
+        "mean_absolute_difference_years": 6.698709995670801,
+        "spearman_r": 0.883579794754342
+      },
+      "hannum_vs_phenoage": {
+        "mean_absolute_difference_years": 12.77924208268267,
+        "spearman_r": 0.8955073288053804
+      }
+    },
+    "primary_rank_flips": {
+      "comparison": "horvath_vs_phenoage",
+      "total_pairs": 214840,
+      "non_tie_pairs": 214840,
+      "concordant_pairs": 183122,
+      "discordant_pairs": 31718,
+      "kendall_tau_manual_no_ties": 0.7047291007261217,
+      "kendall_tau_scipy": 0.7047291007261218
+    }
+  },
+  "metrics_complete_observed_samples": {
+    "n_samples": 656,
+    "spread_median_years": 13.242001827726927,
+    "spread_p90_years": 19.96437950975432,
+    "pairwise": {
+      "horvath_vs_hannum": {
+        "mean_absolute_difference_years": 7.261463502329355,
+        "spearman_r": 0.945578189652021
+      },
+      "horvath_vs_phenoage": {
+        "mean_absolute_difference_years": 6.6987099956708,
+        "spearman_r": 0.883579794754342
+      },
+      "hannum_vs_phenoage": {
+        "mean_absolute_difference_years": 12.77924208268267,
+        "spearman_r": 0.8955073288053804
+      }
+    },
+    "primary_rank_flips": {
+      "comparison": "horvath_vs_phenoage",
+      "total_pairs": 214840,
+      "non_tie_pairs": 214840,
+      "concordant_pairs": 183122,
+      "discordant_pairs": 31718,
+      "kendall_tau_manual_no_ties": 0.7047291007261217,
+      "kendall_tau_scipy": 0.7047291007261218
+    }
+  },
+  "verdict_thresholds": {
+    "clock_dependent": "median_spread > 5 and any pair Spearman < 0.90",
+    "largely_concordant": "median_spread < 2 and all pairs Spearman > 0.95",
+    "override": "any clock missing_pct > 5 -> low_confidence_methodological"
+  },
+  "verdict": "clock_dependent",
+  "caveats": [
+    "Hannum was trained on GSE40279; chronological comparison is circular.",
+    "Horvath training-set independence from GSE40279 is unverified here.",
+    "No network calls or coefficient redistribution are used by this script.",
+    "Biolearn gallery cross-check is skipped because installed biolearn.model imports torch at module import time."
+  ],
+  "outputs": {
+    "per_sample_predictions_csv": "results/per_sample_predictions.csv",
+    "discordance_summary_json": "results/discordance_summary.json",
+    "discordance_png": "results/discordance.png"
+  },
+  "runtime_seconds": 59.49626739998348
+}

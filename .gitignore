@@ -3,10 +3,15 @@ __pycache__/
 .venv/
 .env
 
-# Local raw data and generated outputs are intentionally not committed.
+# Local raw data is intentionally not committed. Selected small result artifacts
+# are committed for public readability.
 data/
 results/*
 !results/.gitkeep
+!results/discordance_summary.json
+!results/validation_report.json
+!results/discordance.png
+results/per_sample_predictions.csv
 
 # Large methylation inputs must stay outside this repo.
 *.parquet

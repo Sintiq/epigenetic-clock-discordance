@@ -1,71 +1,130 @@
-# Epigenetic Clock Discordance
+# Epigenetic Clock Discordance on GSE40279
 
-Exploratory clock-discordance / sensitivity analysis on local GSE40279 blood methylation data.
+Exploratory clock-discordance analysis on one public whole-blood DNA methylation
+dataset: GSE40279, n = 656, ages 19-101, Illumina 450K.
+
 This is not a replication study and not a validation of biological-age accuracy.
+It asks a narrower question: when three common epigenetic clocks are run on the
+same people, how much do their rankings and absolute age estimates differ?
 
-The script computes three clocks from Biolearn 0.9.1 bundled coefficient data without redistributing those coefficients:
+## Headline Result
 
-- Horvathv1, Horvath 2013 353-CpG pan-tissue clock
-- Hannum, Hannum 2013 blood clock
-- PhenoAge, Levine 2018 clock
+The safest result is a ranking result:
 
-Important caveats:
+- Horvath (2013) and PhenoAge / Levine (2018) do not rank all samples the same.
+- About 14.8% of sample pairs flip in who is ranked older between Horvath and
+  PhenoAge: 31,718 discordant pairs out of 214,840.
+- Horvath vs PhenoAge Spearman rho = 0.8836; Kendall tau = 0.7047.
 
-- Hannum was trained on GSE40279, so its chronological-age comparison is circular and its discordance here is dataset-specific.
-- Horvath training-set independence from GSE40279 is unverified here; do not assert it.
-- This analysis reports agreement/disagreement among clocks on one dataset. It does not decide which clock is biologically correct.
+The absolute-age result is real in this run but calibration-sensitive:
 
-## Inputs
+- Median spread across Horvath, Hannum, and PhenoAge = 13.24 years.
+- Horvath vs PhenoAge mean absolute difference = 6.70 years.
+- The Horvath-vs-PhenoAge gap is flagged as mostly offset-driven
+  (`abs(mean signed difference) / mean absolute difference = 0.83`).
 
-The script reads local raw files from `GSE40279_DATA_ROOT`.
-It does not download data and does not copy raw data into this repo.
+Plain version: these clocks mostly agree on who is older, but not on how old.
+The "how old" gap is partly a scale/construct difference, especially when
+comparing chronological-age clocks with PhenoAge's phenotypic/mortality-oriented
+construct. The selected clock materially affects the reported absolute age.
 
-Expected local files include:
+## Validation Status
+
+Internal validation verdict: `VALIDATED_RANKING_ONLY`.
+
+This means ranking-discordance claims are better supported than absolute-age
+spread claims. The absolute spread is reported, but it must carry a calibration
+caveat.
+
+Validated checks:
+
+- Horvath implementation reproduces the prior replication on this exact dataset:
+  Pearson r = 0.9183, median absolute error = 3.86 years.
+- Per-clock chronological-age correlations are within expected sanity ranges:
+  Horvath r = 0.918, Hannum r = 0.946, PhenoAge r = 0.852.
+- CpG accounting reconciles: 889 union CpGs, no dataset-level missing CpGs.
+- Sample-level missing beta values = 0 for all three clocks.
+- Imputed and complete-observed metrics are identical in this run.
+- Formula/intercept provenance checks pass.
+
+Independent Biolearn model-gallery cross-check was skipped because installed
+Biolearn 0.9.1 imports `torch` at `biolearn.model` import time, and this project
+uses a no-torch rule. This is why the final validation status is not simply
+`VALIDATED`.
+
+See:
+
+- `results/discordance_summary.json`
+- `results/validation_report.json`
+- `RESULTS.md`
+
+## What This Does Not Show
+
+- Not that epigenetic clocks are unreliable or noisy. The absolute-age gap is
+  mostly systematic, not random scatter.
+- Not that any clock is more correct. There is no ground-truth biological age in
+  this analysis.
+- Not that a consumer epigenetic-age estimate has a +/-13-year error bar. The
+  13.24-year number is a spread between different clocks, not uncertainty around
+  a single measurement.
+- Not a validation or invalidation of any consumer test's health, longevity, or
+  biological-age claims.
+- Not generalizable beyond this setting: one cohort, one tissue, one array.
+- Hannum's high chronological-age agreement here is expected and circular because
+  Hannum was trained on GSE40279.
+
+## Reproduce
+
+Raw methylation data is not redistributed in this repository. Coefficient CSVs
+from Biolearn are not redistributed either; the scripts read them from the
+installed Biolearn package at runtime.
+
+Set `GSE40279_DATA_ROOT` to a local directory containing:
 
 - `GSE40279_average_beta_GSM*.txt.gz`
-- `samples_metadata.parquet` from the existing replication repo data preparation
+- `samples_metadata.parquet`
 
-Current local example:
-
-```powershell
-$env:GSE40279_DATA_ROOT = "C:\Users\tipan\Desktop\epigenetic-clock-replication\data\raw"
-```
-
-## Run
-
-Use the existing conda environment from the replication work:
+Example:
 
 ```powershell
 conda activate epi-clock-replication
-cd C:\Users\tipan\Desktop\epigenetic-clock-discordance
-$env:GSE40279_DATA_ROOT = "C:\Users\tipan\Desktop\epigenetic-clock-replication\data\raw"
+cd C:\path\to\epigenetic-clock-discordance
+$env:GSE40279_DATA_ROOT = "C:\path\to\GSE40279\data\raw"
 python .\clock_discordance.py
+python .\validate_clocks.py
 ```
 
 Generated outputs:
 
-- `results/per_sample_predictions.csv`
-- `results/discordance_summary.json`
-- `results/discordance.png`
+- `results/per_sample_predictions.csv` (not committed)
+- `results/discordance_summary.json` (committed)
+- `results/validation_report.json` (committed)
+- `results/discordance.png` (committed)
 
-## Method
+## Implementation
 
-Primary implementation is direct coefficient multiplication from installed Biolearn bundled CSV files.
-No coefficient files are committed here.
-
-The optional Biolearn model-gallery cross-check is intentionally skipped in this environment:
-installed `biolearn.model_gallery` imports `biolearn.model`, and installed `biolearn.model.py`
-imports `torch` at module import time. The project rule is no torch.
+Primary implementation is direct coefficient multiplication from installed
+Biolearn bundled model data.
 
 Definitions inspected from installed Biolearn 0.9.1:
 
 - `Horvathv1`: `Horvath1.csv`, transform `anti_trafo(sum + 0.696)`
-- `Hannum`: `Hannum.csv`, linear sum
+- `Hannum`: `Hannum.csv`, linear sum, no explicit transform
 - `PhenoAge`: `PhenoAge.csv`, linear sum with an `intercept` row in the CSV
 
-Metrics are reported twice where possible:
+The scripts do not install torch, do not download data, and do not make network
+calls.
 
-- with per-CpG dataset-mean imputation for sample-level missing beta values;
-- complete-observed samples only.
+## Citations
 
-If a required CpG is absent from the raw files, the script stops rather than fabricating a dataset-wide missing value.
+- Horvath, S. (2013). DNA methylation age of human tissues and cell types.
+  Genome Biology, 14(10), R115. https://doi.org/10.1186/gb-2013-14-10-r115
+- Hannum, G., Guinney, J., Zhao, L., et al. (2013). Genome-wide methylation
+  profiles reveal quantitative views of human aging rates. Molecular Cell,
+  49(2), 359-367. https://doi.org/10.1016/j.molcel.2012.10.016
+- Levine, M. E., Lu, A. T., Quach, A., et al. (2018). An epigenetic biomarker
+  of aging for lifespan and healthspan. Aging, 10(4), 573-591.
+  https://doi.org/10.18632/aging.101414
+- Gene Expression Omnibus accession GSE40279.
+- Biolearn 0.9.1 bundled model data was used at runtime. Coefficient files are
+  not copied into this repository.
