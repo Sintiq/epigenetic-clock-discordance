@@ -65,6 +65,9 @@ Key gate results:
 | Formula/intercept provenance | PASS |
 | Independent Biolearn gallery cross-check | SKIPPED: requires torch |
 
+Note: Hannum's chronological-age correlation is shown with a circularity caveat
+because Hannum was trained on GSE40279.
+
 ## CpG and Missingness Accounting
 
 Biolearn coefficient files were read from the installed package at runtime.
@@ -84,6 +87,8 @@ the extracted union-CpG matrix.
 
 - Not that epigenetic clocks are unreliable or noisy.
 - Not that any clock is more correct.
+- No ground-truth biological age is available here, so this is not an accuracy
+  study.
 - Not that your epigenetic age has a +/-13-year error bar.
 - Not a validation or invalidation of consumer health, longevity, or biological
   age claims.
@@ -96,9 +101,9 @@ the extracted union-CpG matrix.
 - Single dataset, tissue, and platform: GSE40279 whole blood on Illumina 450K.
 - Hannum circularity: Hannum was trained on GSE40279, so its behavior here is
   not independent of the data.
-- Independent numerical cross-check skipped: installed Biolearn 0.9.1 imports
-  torch through `biolearn.model`, and this project intentionally does not install
-  or use torch.
+- Independent numerical cross-check skipped: the installed Biolearn version used
+  in this run (0.9.1) imports torch through `biolearn.model`, and this project
+  intentionally does not install or use torch.
 - Absolute spread is calibration-sensitive: Horvath vs PhenoAge is flagged as
   mostly offset-driven.
 - Exploratory, not clinical: this is a sensitivity check on model disagreement,
@@ -112,3 +117,9 @@ the extracted union-CpG matrix.
 - `results/discordance_summary.json`: machine-readable analysis summary.
 - `results/validation_report.json`: machine-readable validation report.
 - `results/discordance.png`: Horvath vs PhenoAge scatter.
+
+## License Scope
+
+The repository license covers this repository's code and documentation only. It
+does not license the original epigenetic clocks, Biolearn, Biolearn bundled model
+data, or any third-party coefficient files.

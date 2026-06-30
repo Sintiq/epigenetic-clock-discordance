@@ -47,10 +47,10 @@ Validated checks:
 - Imputed and complete-observed metrics are identical in this run.
 - Formula/intercept provenance checks pass.
 
-Independent Biolearn model-gallery cross-check was skipped because installed
-Biolearn 0.9.1 imports `torch` at `biolearn.model` import time, and this project
-uses a no-torch rule. This is why the final validation status is not simply
-`VALIDATED`.
+Independent Biolearn model-gallery cross-check was skipped because the installed
+Biolearn version used in this run (0.9.1) imports `torch` at `biolearn.model`
+import time, and this project uses a no-torch rule. This is why the final
+validation status is not simply `VALIDATED`.
 
 See:
 
@@ -87,7 +87,7 @@ Set `GSE40279_DATA_ROOT` to a local directory containing:
 Example:
 
 ```powershell
-conda activate epi-clock-replication
+conda activate <your-env>
 cd C:\path\to\epigenetic-clock-discordance
 $env:GSE40279_DATA_ROOT = "C:\path\to\GSE40279\data\raw"
 python .\clock_discordance.py
@@ -106,11 +106,13 @@ Generated outputs:
 Primary implementation is direct coefficient multiplication from installed
 Biolearn bundled model data.
 
-Definitions inspected from installed Biolearn 0.9.1:
+Definitions inspected from the installed Biolearn version used in this run
+(0.9.1):
 
 - `Horvathv1`: `Horvath1.csv`, transform `anti_trafo(sum + 0.696)`
 - `Hannum`: `Hannum.csv`, linear sum, no explicit transform
-- `PhenoAge`: `PhenoAge.csv`, linear sum with an `intercept` row in the CSV
+- `PhenoAge`: linear predictor, with intercept handling verified against the
+  installed Biolearn definition and applied once.
 
 The scripts do not install torch, do not download data, and do not make network
 calls.
@@ -128,3 +130,9 @@ calls.
 - Gene Expression Omnibus accession GSE40279.
 - Biolearn 0.9.1 bundled model data was used at runtime. Coefficient files are
   not copied into this repository.
+
+## License Scope
+
+The MIT license in this repository covers this repository's code and
+documentation only. It does not license the original epigenetic clocks,
+Biolearn, Biolearn bundled model data, or any third-party coefficient files.
