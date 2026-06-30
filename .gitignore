@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Local raw data and generated outputs are intentionally not committed.
+data/
+results/*
+!results/.gitkeep
+
+# Large methylation inputs must stay outside this repo.
+*.parquet
+*.soft.gz
+*.txt.gz
+*.csv.gz
