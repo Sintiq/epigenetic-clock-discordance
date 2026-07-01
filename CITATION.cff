@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using the metadata from this file."
+title: "Epigenetic Clock Discordance on GSE40279"
+authors:
+  - name: "Sintiq"
+type: software
+license: MIT
+repository-code: "https://github.com/Sintiq/epigenetic-clock-discordance"
+url: "https://github.com/Sintiq/epigenetic-clock-discordance"
+abstract: "An exploratory sensitivity analysis comparing Horvath (2013), Hannum (2013), and PhenoAge / Levine (2018) epigenetic-clock predictions on the same public whole-blood methylation dataset, GSE40279."
+keywords:
+  - epigenetic clock
+  - DNA methylation
+  - clock discordance
+  - PhenoAge
+  - GSE40279
+  - reproducible research
+date-released: "2026-06-30"
