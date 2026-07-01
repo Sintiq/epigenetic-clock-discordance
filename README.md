@@ -1,5 +1,7 @@
 # Epigenetic Clock Discordance on GSE40279
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21090237.svg)](https://doi.org/10.5281/zenodo.21090237)
+
 Exploratory clock-discordance analysis on one public whole-blood DNA methylation
 dataset: GSE40279, n = 656, ages 19-101, Illumina 450K.
 

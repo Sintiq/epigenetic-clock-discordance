@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it using the metadata from this file."
 title: "Epigenetic Clock Discordance on GSE40279"
+doi: 10.5281/zenodo.21090237
 authors:
   - name: "Sintiq"
 type: software
